@@ -61,7 +61,8 @@ func (m *Model) browserHeight() int { return m.bodyHeight() - 2 }
 func (m *Model) renderHeader(w int) string {
 	left := theme.WordmarkInline()
 	if m.width >= 34 {
-		left += "  " + theme.MutedText.Render("v"+m.version)
+		// Release builds already carry the "v"; dev builds do not.
+		left += "  " + theme.MutedText.Render("v"+strings.TrimPrefix(m.version, "v"))
 	}
 	right := m.headerStatus()
 	line1 := " " + spread(left, right, w-2) + " "
