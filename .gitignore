@@ -1,8 +1,8 @@
 # Binaries
 /bin/
 /dist/
-dsc
-dsc.exe
+/dsc
+/dsc.exe
 
 # Test and coverage output
 *.test
