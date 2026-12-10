@@ -261,14 +261,20 @@ func runRootsCmd(args []string, stdout, stderr io.Writer) int {
 	}
 	units := unitMode(cfg, f.units)
 	fmt.Fprintf(stdout, "Disky storage roots — all storage accessible to Termux\n\n")
+	labelW := 22
 	for _, r := range roots {
-		mark := " "
+		if n := len(r.Label); n > labelW && n <= 34 {
+			labelW = n
+		}
+	}
+	for _, r := range roots {
+		mark := "○"
 		if r.Included() {
 			mark = "●"
 		}
-		fmt.Fprintf(stdout, "%s %-10s %-22s %s\n", mark, r.Status, r.Label, r.Path)
+		fmt.Fprintf(stdout, "%s %-10s %-*s %s\n", mark, r.Status, labelW, r.Label, r.Path)
 		if r.Note != "" {
-			fmt.Fprintf(stdout, "  %-10s %s\n", "", r.Note)
+			fmt.Fprintf(stdout, "%s %-10s %s\n", " ", "", r.Note)
 		}
 	}
 	included := scan.IncludedRoots(roots)
