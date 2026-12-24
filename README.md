@@ -9,7 +9,7 @@ dependencies, drawn with a hand-built Bubble Tea v2 interface tuned for narrow
 phone terminals and wide desktop ones alike.
 
 ```
- ▚▞ DISKY  v1.0.0                    ✓ 13.5 GiB · 202,445 files · 26,991 dirs
+ ▚▞ DISKY  v1.1.0                    ✓ 13.5 GiB · 202,445 files · 26,991 dirs
  dashboard
   █▀▀▄ ▀█▀ ▄▀▀▀ █  █ █▄█      ╭─ OVERVIEW ─────────────────────────────────╮
   █  █  █  ▀▀▀▄ ██▀   █       │ TOTAL ON DISK                              │
@@ -30,8 +30,23 @@ curl -fsSL https://raw.githubusercontent.com/AgentNex/Disky/main/scripts/install
 The installer detects your platform, downloads the matching release binary,
 verifies its SHA-256 against the published `SHA256SUMS`, and installs it to
 `$PREFIX/bin/dsc` on Termux or `/usr/local/bin/dsc` elsewhere. Set
-`DISKY_VERSION=v1.0.0` to pin a release and `DISKY_BIN=/some/dir` to choose the
+`DISKY_VERSION=v1.1.0` to pin a release and `DISKY_BIN=/some/dir` to choose the
 destination.
+
+### Upgrade or replace an existing install
+
+To uninstall the previous version and install the new one in one step:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/AgentNex/Disky/main/scripts/uninstall.sh | sh && curl -fsSL https://raw.githubusercontent.com/AgentNex/Disky/main/scripts/install.sh | sh
+```
+
+The uninstaller removes `dsc` from `$PREFIX/bin` (Termux), `/usr/local/bin`
+and `~/.local/bin`. The second command then installs the current release.
+Set `DISKY_BIN=/some/dir` on both commands to target a custom directory.
+
+Re-running the installer alone also overwrites the previous binary; the
+explicit uninstall is only needed to clear a stale copy from another location.
 
 Then just run:
 
@@ -133,6 +148,7 @@ Scan flags:
 | `e` | inaccessible paths |
 | `r` / `R` | rescan current root / all roots |
 | `tab` / `shift+tab` | cycle screens |
+| `→` / `←` | next / previous screen |
 | `?` | shortcut overlay |
 | `esc` | back / cancel |
 | `q` | quit |

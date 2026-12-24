@@ -422,6 +422,28 @@ func newTestConfirmation(p delete.Plan) *delete.Confirmation {
 	return delete.NewConfirmation(p)
 }
 
+func TestArrowKeysCycleScreens(t *testing.T) {
+	m, _ := fixtureModel(t)
+	m.width, m.height = 80, 24
+	order := []Screen{ScreenDashboard, ScreenBrowser, ScreenLargest, ScreenRoots, ScreenIssues}
+
+	m.screen = ScreenDashboard
+	for i := 1; i <= len(order); i++ {
+		m.Update(tea.KeyPressMsg{Code: tea.KeyRight})
+		want := order[i%len(order)]
+		if m.screen != want {
+			t.Fatalf("right %d: screen = %v, want %v", i, m.screen, want)
+		}
+	}
+	for i := 1; i <= len(order); i++ {
+		m.Update(tea.KeyPressMsg{Code: tea.KeyLeft})
+		want := order[(len(order)-i)%len(order)]
+		if m.screen != want {
+			t.Fatalf("left %d: screen = %v, want %v", i, m.screen, want)
+		}
+	}
+}
+
 func TestTicketAdvancesAnimation(t *testing.T) {
 	m, _ := fixtureModel(t)
 	m.width, m.height = 80, 24

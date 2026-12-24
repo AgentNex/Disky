@@ -970,7 +970,7 @@ var helpGroups = []struct {
 	}},
 	{"scan", []helpItem{
 		{"r", "rescan current root"}, {"R", "rescan all roots"},
-		{"tab", "next view"}, {"shift+tab", "previous view"},
+		{"tab / →", "next view"}, {"shift+tab / ←", "previous view"},
 	}},
 	{"app", []helpItem{
 		{"?", "toggle this help"}, {"esc", "close / cancel"}, {"q", "quit"},

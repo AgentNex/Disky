@@ -73,10 +73,10 @@ func (m *Model) handleKey(k tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.prevScreen = m.screen
 		m.screen = ScreenHelp
 		return m, nil
-	case "tab":
+	case "tab", "right":
 		m.cycleScreen(1)
 		return m, nil
-	case "shift+tab":
+	case "shift+tab", "left":
 		m.cycleScreen(-1)
 		return m, nil
 	case "q":

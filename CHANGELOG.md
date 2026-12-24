@@ -4,6 +4,20 @@ All notable changes to Disky are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-17
+
+### Added
+
+- Right arrow moves to the next screen and left arrow moves to the previous
+  screen, so the Termux extra-keys arrows cycle views just like `tab` and
+  `shift+tab`.
+- `scripts/uninstall.sh` and README instructions to remove a previous install
+  before installing a new release.
+
+### Tests
+
+- Unit test covering left/right arrow screen cycling.
+
 ## [1.0.0] — 2026-12-10
 
 First public release.
@@ -44,4 +58,5 @@ First public release.
 - One-line installer that verifies the checksum before installing to
   `$PREFIX/bin/dsc`.
 
+[1.1.0]: https://github.com/AgentNex/Disky/releases/tag/v1.1.0
 [1.0.0]: https://github.com/AgentNex/Disky/releases/tag/v1.0.0
